@@ -1,0 +1,144 @@
+/* 
+*   Kevin Powell
+*   https://youtu.be/cCAtD_BAHNw 
+*/
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  font: inherit; /* Get rid of all font sizes and heights */
+}
+
+html {
+  background-color: #f7f4ef;               /* Warm off-white page background */
+  color: #1a1814;                            /* Default text color for the whole page */
+  font-family:'Times New Roman', Times, serif;
+  font-size: 18px;                              /* Base size — all rem units are relative to this */
+  line-height: 1.75;                            /* Comfortable reading rhythm for long paragraphs */
+}
+
+body {
+  min-height: 100vh;      /* Page always fills at least the full screen height */
+  max-width: 800px;       /* Maximum readable width */
+  margin: 0 auto;         /* Center horizontally */
+  padding: 0 2rem 6rem;   /* Side padding for breathing room; large bottom padding for comfort */
+}
+
+/* ── Header ── */
+
+/* bottom border to separate the header from the questions and answers */
+header {
+  border-bottom: 1.5px solid #1a1814;  /* dark/ almost black */
+  padding: 4rem 0 2rem;                  /* big space for title */
+  margin-bottom: 3.5rem;                 /* space between header and first question */
+}
+
+/* Title make it big and bold */
+header h1 {
+  font-family: 'Times New Roman', Times, serif; /* can never go wrong with Times New Roman */
+  font-size: 44px; /* tried to fit the title within the space without the word "project" going into the next line */
+  font-weight: 600; /* make the title bold */
+  line-height: 1.2; /* smaller line height for headings — they're short so they don't need 1.75 */
+  letter-spacing: -0.02em; /* make the title more compact */
+  color: #1a1814; /* title almost black */
+  margin-bottom: 1rem; /* space between h1 and the image */
+}
+
+/* h2 is a website link — small and italic to feel secondary to h1 */
+header h2 {
+  font-family: 'Source Serif 4', Georgia, serif; /* nice font */
+  font-size: 1rem; /* just standard */
+  font-weight: 300; /* small no need so big */
+  font-style: italic;  /* so people know can click? */
+  color: #5c5850; /* a bit muted color so it doesn't overpower the title and so user know can click */
+  letter-spacing: 0.01em; /* even smaller spacing no need so big */
+}
+
+/* Remove default underline from the link and replace it with a transparent bottom border.
+   This lets us animate the underline in on hover smoothly, which a real text-decoration can't do */
+header h2 a {
+  color: #3d5a8a; /* muted blue color so looks like a link */
+  text-decoration: none; /* remove default browser underline */
+  border-bottom: 1px solid transparent; /* invisible border — reserves space so layout doesn't shift on hover */
+  transition: border-color 0.2s; /* smooth animation when hovering */
+}
+
+/* On hover, make the transparent border visible — creates a smooth underline effect */
+header h2 a:hover {
+  border-bottom-color: #3d5a8a; /* same color as font */
+}
+
+/* added image of the website & placed it above the website link */
+img {
+  width: 720px; /* matched it to the others */
+  height: auto; /* ya follow the width */
+}
+
+/* ── Container ── */
+
+.container {
+  display: flex; /* flexboxxxxx */
+  flex-direction: column; /* ya ofc make it vertical */
+  gap: 1.25rem; /* so that between the boxes have gaps */
+}
+
+/* ── Articles ── */
+
+/* I want every question separated, each question fits in like a "card" */
+article {
+  background-color: #ffffff; /* just white so it stands out from the background */
+  border: 0.5px solid #d4cfc6; /* very thin border on all sides, subtle container outline */
+  border-radius: 12px; /* rounded corners more pretty */
+  padding: 2rem 3rem; /* padding so the text fits nicely in the middle of the card */
+  position: relative; /* just relative */
+  border-left: 3px solid #c4885a; /* left border thicker color so looks nicer & more like a card */
+}
+
+/* Questions - different font and color to make it stand out */
+article h3 {
+  font-family: Verdana, Geneva, Tahoma, sans-serif;
+  font-size: 0.85rem; /* make it smaller than standard because of the font and it's not that big of an importance */
+  font-weight: 600; /* but also bold because it's like a subheading ya */
+  color: #8b4513; /* brown perfectly matches the left border color and i want it to be similar to the website I analyzed but orange is too light so brown it is */
+  text-transform: uppercase; /* all caps nicer i like */
+  letter-spacing: 0.08em; /* wider spacing better, more readable */
+  font-style: normal; /* normal, incase it inherits italics */
+  margin-bottom: 0.85rem; /* space between the questions and answers */
+  text-align: justify;
+}
+
+/* Answers - the whole main content */
+article p {
+  font-size: 1rem; /* ya standard */
+  font-weight: 300; /* light so it's easier to read as it's body paragraphs */
+  line-height: 1.85; /* bigger line height looks nicer and neater, also readable */
+  color: #1a1814; /* ya same almost black color */
+  max-width: 90ch; /* character unit, so limits of characters per line */
+  text-wrap: pretty; /* prevents a lone word sitting on the last line (orphan) */
+  text-align: justify; /* justify looks nicer */
+}
+
+/* ── Footer ── */
+
+/* just put my name */
+footer {
+  margin-top: 4rem; /* larger gap to separate footer from the above content */
+  padding-top: 1.5rem; /* space between the border and the text */
+  border-top: 1.5px solid #1a1814;  /* same as header's border-bottom */
+  font-size: 0.85rem; /* just small but big enough to read */
+  font-weight: 300; /* no need to bold whatsoever */
+  letter-spacing: 0.05em; /* since it's small */
+  color: #5c5850; /* a bit muted so it's not too bold */
+  text-align: right; /* like a signature, on the bottom right */
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  :has(:target) {
+    scroll-behavior: smooth;
+    scroll-padding-top: 3rem;
+  }
+}
